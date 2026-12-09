@@ -1,7 +1,7 @@
 import axios from "axios";
 import { API_ENDPOINTS } from "@/lib/api";
 
-type UploadType = "profile" | "product" | "variant";
+type UploadType = "profile" | "product" | "variant" | "banner";
 
 type UploadExtra = {
   productId?: string;
@@ -13,6 +13,8 @@ export async function uploadFilesToS3(files: File[], type: UploadType, extra: Up
   if (!files.length) return [];
 
   const uploadedUrls: string[] = [];
+
+  console.log("uploadFilesToS3 called", files, type, extra)
 
   for (const file of files) {
     try {

@@ -72,6 +72,18 @@ const AddProductPage = () => {
     return `${base}-${random}`;
   };
 
+  // MongoDB ObjectId, generated before the product exists so S3 keys match _id.
+  const generateObjectId = () => {
+    const bytes = new Uint8Array(12);
+    crypto.getRandomValues(bytes);
+    const timestamp = Math.floor(Date.now() / 1000);
+    bytes[0] = (timestamp >> 24) & 0xff;
+    bytes[1] = (timestamp >> 16) & 0xff;
+    bytes[2] = (timestamp >> 8) & 0xff;
+    bytes[3] = timestamp & 0xff;
+    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  };
+
   // Initial image selection
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
@@ -132,10 +144,11 @@ const AddProductPage = () => {
 
     setIsSubmitting(true);
 
+    console.log("handle submit called")
+
     try {
-      const imageUrls = await uploadFilesToS3(images, "product", {
-        productId: "69a0366fc6c74de7d5fc1ec7",
-      });
+      const productId = generateObjectId();
+      const imageUrls = await uploadFilesToS3(images, "product", { productId });
 
       const response = await axios.post(
         API_ENDPOINTS.CREATE_PRODUCT,
@@ -145,7 +158,7 @@ const AddProductPage = () => {
           categoryId: formData.category,
           subcategoryId: formData.subcategory || undefined,
           slug: formData.slug,
-          vendorId: "69a0366fc6c74de7d5fc1ec7",
+          productId,
           imageUrls,
         },
         { withCredentials: true },

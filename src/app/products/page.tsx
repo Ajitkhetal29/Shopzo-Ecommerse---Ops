@@ -250,7 +250,8 @@ const ProductPage = () => {
                     </h3>
                     <p className="mt-0.5 text-xs text-shop-muted">
                       {product.category.name}
-                      {product.subcategory ? ` · ${product.subcategory.name}` : ""} · {product.vendor.name}
+                      {product.subcategory ? ` · ${product.subcategory.name}` : ""}
+                      {product.vendor?.name ? ` · ${product.vendor.name}` : ""}
                     </p>
                   </div>
                 </button>

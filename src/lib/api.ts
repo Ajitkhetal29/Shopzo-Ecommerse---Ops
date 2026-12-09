@@ -110,6 +110,9 @@ export const API_ENDPOINTS = {
   GET_VARIANT_BY_ID: `${API_BASE_URL}/product/variants`, // GET /:id
   GENERATE_UPLOAD_URL: `${API_BASE_URL}/upload/generate-upload-url`,
 
+  CREATE_BANNER: `${API_BASE_URL}/banner/create`,
+  GET_BANNERS: `${API_BASE_URL}/banner/list`,
+
   GET_STOCK_MAP: `${API_BASE_URL}/inventory/stock-map`,
   GET_ORDERS: `${API_BASE_URL}/order/list`,
   GET_ORDER_BY_ID: `${API_BASE_URL}/order`,

@@ -9,7 +9,7 @@ export type Product = {
   description?: string;
   category: ProductCategoryRef;
   subcategory?: ProductSubcategoryRef | null;
-  vendor: ProductVendorRef;
+  vendor?: ProductVendorRef | null;
   images: { url: string; public_id: string }[];
   status: string;
   createdAt?: string;
